@@ -1,0 +1,111 @@
+---
+title: Ledger
+summary: An encrypted net worth tracker for two people, covering fixed deposits, Indian and US stocks, mutual funds and gold.
+outcome: A finance app you can try in one click, where every visitor gets their own encrypted database that is deleted after an hour.
+date: "2026-12"
+role: Solo project, built with Claude Code
+teamSize: 1
+status: shipped
+featured: true
+order: 2
+categories: [fullstack, cloud]
+stack:
+  [Next.js, React, TypeScript, Tailwind CSS, SQLite, SQLCipher, Docker, Playwright, Claude Code]
+cover:
+  src: /images/projects/ledger/cover.webp
+  alt: Ledger overview in dark mode showing family net worth in rupees and dollars, a three-month trend and allocation against targets, with sample data
+gallery:
+  - src: /images/projects/ledger/01.webp
+    alt: Fixed deposits page with totals, interest for the financial year and progress bars showing days left on each deposit
+    caption: Fixed deposits, with interest calculated the way Indian banks do it. All numbers are made up.
+  - src: /images/projects/ledger/02.webp
+    alt: Wealth simulator with return rates for each asset beside a 30-year stacked growth chart
+    caption: The simulator tests returns, inflation, withdrawals and future SIPs over 10 to 40 years.
+  - src: /images/projects/ledger/03.webp
+    alt: Start page of the public demo with a Try the demo button and a link to set your own passphrase
+    caption: One click opens a sample ledger, or visitors can set a passphrase and see the encryption work.
+links:
+  github: https://github.com/AtharvaSonnis2705/ledger
+  live: https://ledger-production-4eda5b08.up.railway.app
+metrics:
+  - label: Automated tests (70 unit, 26 browser)
+    value: "96"
+  - label: Overlapping requests in the visitor-isolation test, none leaking
+    value: "40"
+  - label: Peak server memory with 12 visitors arriving at once
+    value: 370 MB
+tldr:
+  - A net worth tracker that runs on your own computer and encrypts its database with a passphrase only you know.
+  - Built with Claude Code. I set the requirements and product decisions, then tested it on exports from my own brokers.
+  - Live as a public demo where each visitor gets an isolated, encrypted ledger filled with made-up numbers.
+---
+
+## Problem
+
+Investments end up spread across banks, brokers and countries: fixed deposits in one place, Indian stocks in another, US stocks in dollars somewhere else. I wanted one view of all of it without handing the full picture to another website.
+
+So the app had two requirements that pull against each other. It had to be private enough to hold real financial data, and public enough that anyone could try it.
+
+## Approach & key decisions
+
+**Encrypt the whole database.** Ledger stores everything in one SQLite file encrypted with SQLCipher (AES-256). The key comes from the passphrase through scrypt, which needs 128 MB of memory per attempt and so makes guessing expensive. The key is never written to disk, and locking the app drops it.
+
+**One codebase, two modes.** Run it yourself, and it answers only on `127.0.0.1` and holds one ledger. As a public demo, it gives every visitor their own.
+
+**Make isolation fail closed.** The local version kept its database connection in a global, which on a public server would have shown every visitor the same data. Now a request can only reach a database from inside a verified session:
+
+```ts
+// lib/db/index.ts (excerpt)
+export function withLedger<T>(ledger: Ledger, fn: () => T): T {
+  return reg.context.run(ledger, fn); // AsyncLocalStorage: follows this request only
+}
+
+export function currentLedger(): Ledger {
+  const l = reg.context.getStore();
+  if (!l) throw new LockedError(); // no session, no database
+  return l;
+}
+```
+
+A forgotten session check breaks a page. It can't show someone else's data.
+
+**Get the finance maths right first.** Interest, returns and projections are pure functions with their own tests. XIRR, the yearly return that accounts for when money was invested, is checked against the example in Excel's documentation.
+
+## Architecture
+
+<Architecture
+  caption="The path of one request in the public demo."
+  nodes={[
+    { label: "Browser", detail: "Strict, HttpOnly session cookie" },
+    { label: "Middleware", detail: "Host and origin checks, CSP nonce" },
+    { label: "Session", detail: "Hashed token → one ledger, or nothing" },
+    { label: "Finance engine", detail: "Pure TypeScript functions" },
+    { label: "SQLCipher", detail: "That visitor's own encrypted file" },
+  ]}
+/>
+
+## Challenges & how I solved them
+
+- **Proving that visitors stay separate.** A browser test opens two visitors, writes to both at the same moment, sends 40 overlapping requests and checks that no response contains the other's data. A shorter version also passes against the live site.
+- **Keeping a small server alive.** Each unlock uses 128 MB, so several at once could exhaust the memory. Key derivation runs one at a time in a queue, and 12 visitors arriving together peaked at 370 MB.
+- **Broker files that don't agree.** INDmoney exports Excel with title rows above the header, and bank demat statements list ISINs instead of tickers. The importer detects the file type, drops the rows it doesn't need in the browser, and matches ISINs against public lists it searches locally.
+- **Returns that mislead.** In testing, annualising a five-month gain on sample data gave 290% a year. Holdings under a year old now show no yearly figure at all.
+
+## Results
+
+- **Try it in one click:** sample data, no sign-up, deleted after an hour.
+- **Tested:** 70 unit tests and 26 browser tests, 8 of them on the public demo.
+- **Private by default:** the version you run yourself sends out only ticker symbols and fund codes to fetch prices, and shows every request it made.
+
+<Gallery />
+
+<Callout title="What the encryption covers">
+  The database is encrypted on disk, but while a ledger is open its key is in the server's memory.
+  That's fine on your own computer. In the hosted demo, please don't enter real financial data.
+</Callout>
+
+## What I'd do next
+
+- Move the database and calculations into the browser, so a hosted version never sees the key.
+- Get an independent security review.
+- Include tax in the simulator.
