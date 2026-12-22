@@ -1,11 +1,11 @@
-import { Brain, Cloud, Layers, Sparkles, Wrench, type LucideIcon } from "lucide-react";
+import { Brain, Cloud, Layers, Sparkles, TrendingUp, Wrench, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Spotlight } from "@/components/ui/spotlight";
 import { site } from "@/content/site";
 import { getSkillProjectMap } from "@/lib/content";
 
-const ICONS: LucideIcon[] = [Sparkles, Brain, Layers, Cloud, Wrench];
+const ICONS: LucideIcon[] = [TrendingUp, Sparkles, Brain, Layers, Cloud, Wrench];
 
 export function SkillsSection() {
   const map = getSkillProjectMap();
@@ -20,16 +20,11 @@ export function SkillsSection() {
           title="What I work with."
           description="Grouped by what they let me build. Chips with a project count link to the work that uses them."
         />
-        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {site.skills.map((group, i) => {
             const Icon = ICONS[i % ICONS.length];
             return (
-              <li
-                key={group.group}
-                className={i < 2 ? "lg:col-span-3" : "lg:col-span-2"}
-                data-reveal
-                style={{ "--stagger": i } as React.CSSProperties}
-              >
+              <li key={group.group} data-reveal style={{ "--stagger": i } as React.CSSProperties}>
                 <Spotlight
                   tilt={false}
                   className="h-full rounded-2xl border border-border bg-bg-elevated p-6"

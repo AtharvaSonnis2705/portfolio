@@ -8,6 +8,6 @@ export default function Image() {
   return renderOg({
     eyebrow: "Contact",
     title: "Let's build something.",
-    subtitle: "Open to SDE and AI Engineer roles.",
+    subtitle: "Open to equity research and AI Engineer roles.",
   });
 }

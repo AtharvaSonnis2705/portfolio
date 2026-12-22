@@ -4,7 +4,7 @@ import { ContactSection } from "@/components/contact/contact-section";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Atharva Sonnis about SDE and AI Engineer roles, or a product that needs LLMs done properly.",
+    "Get in touch with Atharva Sonnis about equity research, AI Engineer and SDE roles, or a product that needs LLMs done properly.",
   alternates: { canonical: "/contact" },
 };
 

@@ -7,7 +7,7 @@ export const contentType = OG_CONTENT_TYPE;
 
 export default function Image() {
   return renderOg({
-    eyebrow: `${site.jobTitle} · AI & Full-stack`,
+    eyebrow: `${site.jobTitle} · AI & Equity Research`,
     title: site.headline,
     subtitle: site.subline,
   });

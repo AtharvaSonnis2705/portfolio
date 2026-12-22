@@ -12,14 +12,15 @@ export const site = {
   jobTitle: "Software Engineer",
   headline: "I build AI-powered products, end to end.",
   subline:
-    "Software Engineer working across LLM apps, agents & RAG, and the React/Node/AWS systems that ship them.",
+    "Software Engineer building LLM apps, agents and RAG, with a deep interest in financial markets and equity research on Indian listed companies.",
   description:
-    "Atharva Sonnis is a Software Engineer in Mumbai building AI-powered products end to end — LLM apps, agents and RAG on top of React, Node.js and AWS.",
+    "Atharva Sonnis is a Software Engineer in Mumbai building AI-powered products and researching Indian listed companies. NISM-Series-VII certified and a CFA Level I candidate.",
   location: "Mumbai, India",
   availability: {
     open: true,
     // TODO(Atharva): confirm "Open to remote/relocation" before launch
-    label: "Available for SDE / AI Engineer roles · Mumbai · Open to remote/relocation",
+    label:
+      "Available for Equity Research and AI Engineer roles · Mumbai · Open to remote/relocation",
   },
   email: "sonnisatharva2705@gmail.com",
   resume: "/Atharva_Sonnis_Resume.pdf",
@@ -40,24 +41,28 @@ export const site = {
   proof: [
     "Ex-Frontend Intern @ Applied Cloud Computing (client: Tata Mutual Fund)",
     "B.E. Computer Engineering · CGPA 8.58",
-    "Hackathon builder: Auraflix Tech-AI",
+    "NISM-Series-VII certified · CFA Level I candidate (Aug 2027)",
   ],
   /** Short story used on the home teaser (3–4 sentences). */
   story: [
     "I'm a Computer Engineering graduate from Mumbai who likes owning a product from the first prompt to the production deploy.",
     "I started on the web — React, Node and Angular, including an internship building banking UI on a Tata Mutual Fund project — and moved deeper into applied AI: intent classifiers, LLM pipelines, and the plumbing that makes them reliable.",
-    "Today I build the whole loop: model calls and retrieval on one side, typed APIs, serverless infra and a calm interface on the other.",
+    "I'm also really interested in financial markets. I research NSE and BSE companies from their annual reports, results and concalls, and much of what I build now is for that work.",
   ],
   /** Longer story for /about. Each string is a paragraph. */
   about: [
     "I'm Atharva, a Software Engineer who builds AI-powered products end to end. I graduated in 2026 with a B.E. in Computer Engineering from Vidyalankar Institute of Technology, Mumbai.",
     "As a frontend intern at Applied Cloud Computing I worked on a Tata Mutual Fund project — rebuilding a legacy modal into a responsive full-page view for complex banking data, and building a reusable nominee-entry component wired to REST APIs with validation. It taught me that the unglamorous parts — validation, edge cases, readable data — are where users actually feel quality.",
-    "Since then I've been working toward the AI-engineer half of my toolkit: CircularIQ, a hybrid-RAG assistant that answers SEBI compliance questions with paragraph-level citations; a TensorFlow/NLTK intent classifier for a mental-health support chatbot; an OpenAI-powered transcription and summarization app; and an analytics dashboard built at the Auraflix Tech-AI hackathon. I care about AI features that are grounded, honest about uncertainty, and wrapped in software that's pleasant to use.",
+    "Since then I've been working toward the AI-engineer half of my toolkit: CircularIQ, a hybrid-RAG assistant that answers SEBI compliance questions with paragraph-level citations; Ledger, an encrypted net worth tracker; a TensorFlow/NLTK intent classifier for a mental-health support chatbot; an OpenAI-powered transcription and summarization app; and an analytics dashboard built at the Auraflix Tech-AI hackathon. I care about AI features that are grounded, honest about uncertainty, and wrapped in software that's pleasant to use.",
+    "The other half of my time goes to financial markets, which I'm really interested in. I do my own stock market research on NSE and BSE companies: reading annual reports, quarterly results and concall transcripts, comparing peers, and working out bull, base and bear valuations. CircularIQ and Ledger both came out of that interest.",
+    "I'm NISM-Series-VII certified and a CFA Level I candidate for August 2027. I've completed CA Rachana Ranade's fundamental and technical analysis courses, and I keep learning as a member of SOIC (School of Intrinsic Compounding).",
     "TODO(Atharva): add a personal line — what you do outside code.",
   ],
   now: {
-    building: ["CircularIQ — an evaluation suite in CI: golden Q&A set, recall@k, faithfulness"],
-    learning: ["TODO(Atharva): what you're learning right now (e.g. LLM evals, agent tooling)"],
+    building: [
+      "An equity research system for NSE/BSE companies that traces every figure to its source page",
+    ],
+    learning: ["CFA Level I (exam August 2027)", "Company and sector research with SOIC"],
   },
   education: [
     {
@@ -91,6 +96,19 @@ export const site = {
    * name (case/punctuation-insensitive), so keep names consistent with project files.
    */
   skills: [
+    {
+      group: "Markets & Equity Research",
+      blurb: "Company research on Indian equities, from filings to valuation.",
+      items: [
+        "Fundamental Analysis",
+        "Financial Statements",
+        "Valuation",
+        "Peer Benchmarking",
+        "Technical Analysis",
+        "SEBI Regulation",
+        "Securities Operations",
+      ],
+    },
     {
       group: "Generative AI & Agents",
       blurb: "LLM features that are grounded, observable and safe to ship.",

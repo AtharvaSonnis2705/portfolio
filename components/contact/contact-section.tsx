@@ -28,8 +28,8 @@ export function ContactSection({
             Let&apos;s build something.
           </Heading>
           <p className="mt-6 max-w-md text-fg-muted">
-            Hiring for an SDE or AI Engineer role, or have a product idea that needs an LLM done
-            properly? Send a note — or reach me directly.
+            Hiring for an equity research, AI Engineer or SDE role, or have a product idea that
+            needs an LLM done properly? Send a note, or reach me directly.
           </p>
           <ul className="mt-8 space-y-3">
             <li className="flex items-center gap-3">

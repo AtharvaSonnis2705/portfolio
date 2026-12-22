@@ -139,7 +139,7 @@ export function Nav({ initials, resume }: { initials: string; resume: string }) 
             <button
               type="button"
               onClick={openPalette}
-              className={buttonClass("small", "hidden gap-2 md:inline-flex")}
+              className={buttonClass("small", "gap-2 max-md:hidden")}
               aria-label="Open command palette"
               aria-keyshortcuts="Meta+K Control+K"
             >

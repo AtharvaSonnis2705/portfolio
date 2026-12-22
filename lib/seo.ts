@@ -20,6 +20,8 @@ export function personJsonLd() {
       "Large language models",
       "Retrieval-augmented generation",
       "AI agents",
+      "Equity research",
+      "Indian capital markets",
       "React",
       "Node.js",
       "AWS",

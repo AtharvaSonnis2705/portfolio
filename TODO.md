@@ -4,8 +4,7 @@ Everything marked `TODO(Atharva)` shows highlighted in `pnpm dev` and is **hidde
 
 ## Before launch (5 minutes)
 
-- [ ] **Résumé phone number.** `public/Atharva_Sonnis_Resume.pdf` is a copy of the one on your Desktop and includes your phone number. The site never shows it, but the PDF is public. Re-export without it if you'd rather not publish it.
-- [ ] **Résumé headline.** Change "Web Developer" to match the site, e.g. "Software Engineer — AI & Full-stack". Replace "Current CGPA" with your final CGPA and add your LinkedIn URL.
+- [x] Résumé: the site serves the equity research résumé, without a phone number. Keep phone numbers out of any PDF placed in `public/`.
 - [ ] `content/site.ts`: confirm "Open to remote/relocation" in the availability badge.
 - [ ] `content/site.ts`: confirm the LinkedIn URL (taken from your old portfolio's navbar).
 - [ ] `content/site.ts`: final CGPA (currently 8.58).
@@ -46,11 +45,10 @@ Shown only in dev as amber notes:
 ## About page
 
 - [ ] `content/site.ts` → `about`: one personal line (what you do outside code).
-- [ ] `content/site.ts` → `now.building` / `now.learning`: what you're working on and learning right now.
 
 ## Certifications
 
-- [ ] None yet, so the Certifications tab and preview hide themselves. Add any you have with `content/_templates/certification.json`.
+- [ ] NISM-Series-VII: add the certificate image and `content/certifications/nism-series-vii.json` (needs an unlocked copy of the PDF).
 
 ## Optional
 

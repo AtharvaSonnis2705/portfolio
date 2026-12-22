@@ -18,7 +18,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.jobTitle}, AI & Full-stack`,
+    default: `${site.name} — ${site.jobTitle}, AI & Equity Research`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
@@ -29,6 +29,9 @@ export const metadata: Metadata = {
     "Atharva Sonnis",
     "Software Engineer",
     "AI Engineer",
+    "Equity Research",
+    "Indian stock market",
+    "NISM-Series-VII",
     "LLM",
     "RAG",
     "Next.js",
